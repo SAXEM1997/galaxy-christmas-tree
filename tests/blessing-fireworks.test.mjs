@@ -146,9 +146,10 @@ test('fades the blessing for three seconds after the last character before start
   assert.equal(controls.experience.startCountdown.mock.callCount(), 0);
 });
 
-test('keeps the default opening blessing and skips automatic fireworks on an empty first visit', async (t) => {
+test('plays the default personalized particle text on an empty first visit', async (t) => {
   const controls = mockOpening(t);
   controls.blessing = controls._loadBlessing();
+  assert.equal(controls.blessing.fireworkText, '张一祥 ❤ 盛莉娅');
   const playback = [];
   controls.onOpeningPlaybackChange = () => playback.push(controls.openingPlaying);
   await controls.playIntroPoetry();
@@ -156,7 +157,8 @@ test('keeps the default opening blessing and skips automatic fireworks on an emp
   assert.ok(controls.poetryLinesEl.children[0].textContent.length > 0);
   t.mock.timers.tick(3000);
   await Promise.resolve();
-  assert.equal(controls.finale.play.mock.callCount(), 0);
+  assert.equal(controls.finale.play.mock.callCount(), 1);
+  controls.finale.play.mock.calls[0].arguments[1]();
   assert.deepEqual(playback, [true, false]);
 });
 
@@ -184,7 +186,7 @@ test('automatic fireworks still play with a saved signer, firework text, or uplo
     await playOpening();
     assert.equal(controls.finale.play.mock.callCount(), 1);
   }
-  controls.blessing = controls._loadBlessing();
+  controls.blessing = { ...controls._loadBlessing(), sender: '', fireworkText: '' };
   controls.finale.play.mock.resetCalls();
   let finishLoading;
   controls.storedPhotosReady = new Promise(resolve => { finishLoading = resolve; });

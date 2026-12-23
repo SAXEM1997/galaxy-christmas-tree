@@ -15,7 +15,7 @@ const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
 
 const DEFAULT_BLESSING = {
-  to: 'TO: 亲爱的你',
+  to: 'TO: 盛莉娅',
   lines: [
     '圣诞快乐！',
     '但愿这个冬天，爱与好运同在，',
@@ -23,6 +23,8 @@ const DEFAULT_BLESSING = {
     '我们平安就好。',
     '祝眉目舒展，顺问冬安。',
   ],
+  sender: '',
+  fireworkText: '张一祥 ❤ 盛莉娅',
 };
 
 export class Controls {
@@ -170,7 +172,12 @@ export class Controls {
     } catch {
       // 忽略损坏的本地缓存
     }
-    return { to: DEFAULT_BLESSING.to, lines: [...DEFAULT_BLESSING.lines] };
+    return {
+      to: DEFAULT_BLESSING.to,
+      lines: [...DEFAULT_BLESSING.lines],
+      sender: DEFAULT_BLESSING.sender,
+      fireworkText: DEFAULT_BLESSING.fireworkText,
+    };
   }
 
   _hasCustomBlessing() {
@@ -882,8 +889,8 @@ export class Controls {
     this.btnBlessingReset?.addEventListener('click', () => {
       this.inputBlessingTo.value = DEFAULT_BLESSING.to;
       this.inputBlessingBody.value = DEFAULT_BLESSING.lines.join('\n');
-      this.inputBlessingSender.value = '';
-      this.inputBlessingFirework.value = '';
+      this.inputBlessingSender.value = DEFAULT_BLESSING.sender || '';
+      this.inputBlessingFirework.value = DEFAULT_BLESSING.fireworkText || '';
     });
     this.btnBlessingSave?.addEventListener('click', () => {
       const to = this.inputBlessingTo.value.trim();
