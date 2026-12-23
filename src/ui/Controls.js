@@ -15,7 +15,7 @@ const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
 
 const DEFAULT_BLESSING = {
-  to: 'TO: 盛莉娅',
+  to: 'TO: 小白宝',
   lines: [
     '圣诞快乐！',
     '但愿这个冬天，爱与好运同在，',
