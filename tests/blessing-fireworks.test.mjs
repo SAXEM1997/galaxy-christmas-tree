@@ -149,7 +149,7 @@ test('fades the blessing for three seconds after the last character before start
 test('plays the default personalized particle text on an empty first visit', async (t) => {
   const controls = mockOpening(t);
   controls.blessing = controls._loadBlessing();
-  assert.equal(controls.blessing.fireworkText, '张一祥 ❤ 盛莉娅');
+  assert.equal(controls.blessing.fireworkText, '2026圣诞快乐~');
   const playback = [];
   controls.onOpeningPlaybackChange = () => playback.push(controls.openingPlaying);
   await controls.playIntroPoetry();

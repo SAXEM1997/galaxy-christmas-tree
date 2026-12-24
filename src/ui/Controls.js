@@ -23,8 +23,8 @@ const DEFAULT_BLESSING = {
     '我们平安就好。',
     '祝眉目舒展，顺问冬安。',
   ],
-  sender: '',
-  fireworkText: '张一祥 ❤ 盛莉娅',
+  sender: '张一祥❤盛莉娅',
+  fireworkText: '2026圣诞快乐~',
 };
 
 export class Controls {
